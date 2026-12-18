@@ -1,0 +1,54 @@
+{
+  "format": "gitara-mashq",
+  "version": 1,
+  "note": "Mashqlar ro'yxati. Mashqni o'zgartirsangiz, uning version raqamini oshiring: ilova foydalanuvchiga yangilanishni taklif qiladi.",
+  "routines": [
+    {
+      "id": "practise-3",
+      "title": "Practise 3",
+      "version": 1,
+      "items": [
+        {"kind": "Technique", "title": "Tune Your Guitar", "min": 0},
+        {"kind": "Technique", "title": "Chord Perfect Practice Am Chord", "min": 1},
+        {"kind": "Technique", "title": "Chord Perfect Practice Em Chord", "min": 1},
+        {"kind": "Technique", "title": "One Minute Changes Am to E", "min": 1},
+        {"kind": "Technique", "title": "One Minute Changes Em to D", "min": 1},
+        {"kind": "Technique", "title": "One Minute Changes Am to Em", "min": 1},
+        {"kind": "Technique", "title": "Anchor Finger E, A & D Chords", "min": 1},
+        {"kind": "Technique", "title": "Strumming", "min": 2},
+        {"kind": "Riff", "title": "Seven Nation Army", "min": 2},
+        {"kind": "Repertoire", "title": "Songs for Module 3", "min": 10}
+      ]
+    },
+    {
+      "id": "practise-4",
+      "title": "Practise 4",
+      "version": 1,
+      "items": [
+        {"kind": "Technique", "title": "Tune Your Guitar", "min": 0},
+        {"kind": "Technique", "title": "Finger Stretch", "min": 2, "link": "https://www.justinguitar.com/guitar-lessons/finger-stretch-exercise-1-b1-401"},
+        {"kind": "Technique", "title": "Chord Perfect Practice Dm Chord", "min": 1},
+        {"kind": "Technique", "title": "Whichever chord you find most difficult", "min": 1},
+        {"kind": "Technique", "title": "Two sessions - whichever changes you find most difficult", "min": 2},
+        {"kind": "Technique", "title": "Old Faithful Strumming", "min": 2},
+        {"kind": "Riff", "title": "Sunshine Of Your Love", "min": 2},
+        {"kind": "Repertoire", "title": "Songs for Module 4", "min": 10, "link": "https://www.justinguitar.com/songs/arctic-monkeys-505-chords-tabs-guitar-lesson-bs-220"}
+      ]
+    },
+    {
+      "id": "practise-5",
+      "title": "Practise 5",
+      "version": 1,
+      "items": [
+        {"kind": "Technique", "title": "Finger Stretch", "min": 2, "link": "https://www.justinguitar.com/guitar-lessons/finger-stretch-exercise-1-b1-401"},
+        {"kind": "Technique", "title": "C Chord Perfect", "min": 1, "link": "https://www.justinguitar.com/guitar-lessons/the-c-chord-b1-501"},
+        {"kind": "Technique", "title": "Perfect Chord You Struggle", "min": 1},
+        {"kind": "Technique", "title": "OMC Am to C", "min": 1},
+        {"kind": "Technique", "title": "OMC C to Em", "min": 1},
+        {"kind": "Technique", "title": "Strumming (any pattern, focus on timing)", "min": 2},
+        {"kind": "Riff", "title": "Come As You Are riff exercise", "min": 2, "link": "https://www.justinguitar.com/guitar-lessons/riff-come-as-you-are-b1-506"},
+        {"kind": "Repertoire", "title": "Song work", "min": 10}
+      ]
+    }
+  ]
+}

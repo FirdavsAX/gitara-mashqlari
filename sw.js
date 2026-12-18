@@ -1,13 +1,14 @@
 /* Gitara mashqlari: service worker.
    VERSION must match APP_VERSION in index.html (CI checks it). Changing it makes browsers fetch
    the new app; the page shows "Yangi versiya tayyor" and switches over only when the user taps it. */
-const VERSION = '1.8.0';
+const VERSION = '1.9.0';
 const APP = 'gitara-app-' + VERSION;
 const FONTS = 'gitara-fonts-v1';
 const CORE = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './routines.json',
   './icons/favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -43,6 +44,15 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
+
+  // routines.json: network first so new routines arrive without an app update; cached copy when offline
+  if (url.pathname.endsWith('/routines.json')) {
+    e.respondWith(fetch(req).then(r => {
+      if (r.ok) { const c = r.clone(); caches.open(APP).then(x => x.put('./routines.json', c)); }
+      return r;
+    }).catch(() => caches.match('./routines.json', { cacheName: APP })));
+    return;
+  }
 
   // The app shell: cache first, so it opens instantly and offline. Updates arrive through a new sw.js.
   if (req.mode === 'navigate') {

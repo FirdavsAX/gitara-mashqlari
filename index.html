@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gitara">
-<meta name="claude:search" content="A mobile guitar practice helper for beginners. Step through a daily routine task by task with a large countdown timer and a fretboard progress bar, pick a routine from a list, tick tasks off or swipe them with undo, see the next task first, get a short three-step intro on first open, switch light, dark or automatic theme and larger text, and track streaks, a weekly goal, best day, per-task trends, chord-change records, short motivating messages, a weekly plan with an in-app reminder and calendar file, sound, vibration and keep-screen-on settings, offline install as an app, and a calendar of practice days. It also has chord diagrams, strumming patterns, a metronome, reference tuning tones and import or export of routine files. Dark or light, yellow accent. Also called a practice tracker or lesson checklist.">
+<meta name="claude:search" content="A mobile guitar practice helper for beginners. Step through a daily routine task by task with a large countdown timer and a fretboard progress bar, pick a routine from a list, tick tasks off or swipe them with undo, see the next task first, get a short three-step intro on first open, switch light, dark or automatic theme and larger text, and track streaks, a weekly goal, best day, per-task trends, chord-change records, short motivating messages, a weekly plan with an in-app reminder and calendar file, sound, vibration and keep-screen-on settings, offline install as an app, offers of updated built-in routines, and a calendar of practice days. It also has chord diagrams, strumming patterns, a metronome, reference tuning tones and import or export of routine files. Dark or light, yellow accent. Also called a practice tracker or lesson checklist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Mono:wght@500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -154,6 +154,8 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.01em;text-w
 .upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:31;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:14px;font-weight:600;width:max-content;max-width:min(94%,520px);box-shadow:0 10px 30px rgba(0,0,0,.25);animation:up .2s ease-out}
 .upd .ib{color:var(--bg);background:transparent;width:36px;height:36px}
 .steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;line-height:1.45}
+.rjb{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:16px;padding:10px 10px 10px 12px;animation:up .25s ease-out}
+.rjb b{font-weight:700}.rjb .note{margin:2px 0 0}.rjb .ic{color:var(--ok-t);display:flex}.rjb .ic svg{width:22px;height:22px}
 .wd.m i{background:transparent;border:2px dashed var(--line)}
 .plan{display:flex;align-items:stretch;gap:4px;width:100%;padding-top:4px}
 .pc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;border-radius:10px;background:var(--card2)}
@@ -410,11 +412,11 @@ const SEEDS=[
 const mkRoutine=s=>({id:s.id,title:s.title,version:s.version,area:'guitar',items:s.items.map((x,i)=>({id:'t'+(i+1),kind:x[0],title:x[1],min:x[2],link:x[3]||''}))});
 
 /* ---------- state ---------- */
-const DEF_CFG={goal:20,auto:true,sound:true,vibe:true,bpm:80,strumChord:'Em',theme:'auto',fs:'md',hc:false,rm:false,wdays:5,plan:['','','','','','',''],rem:false,remTime:'19:00',planDay:'',sig:'bell',vol:70,mvol:80,reps:'3',warn:true,flash:true,vibeLvl:'normal',wakeMode:'session'};
+const DEF_CFG={goal:20,auto:true,sound:true,vibe:true,bpm:80,strumChord:'Em',theme:'auto',fs:'md',hc:false,rm:false,wdays:5,plan:['','','','','','',''],rem:false,remTime:'19:00',planDay:'',sig:'bell',vol:70,mvol:80,reps:'3',warn:true,flash:true,vibeLvl:'normal',wakeMode:'session',rjBase:{}};
 const S={cfg:{...DEF_CFG},areas:[{id:'guitar',name:'Gitara'}],area:'guitar',routines:{},order:[],deleted:[],checks:{},logs:[],custom:{chords:[],strums:[]},sel:'practise-3',tab:'today',lib:'chords',libCat:'Hammasi',showDone:false};
 const LS='gitara.v1';
 /* APP_VERSION must match VERSION in sw.js (CI checks it). SCHEMA is the shape of the saved data; bump it and add a step to migrate() when the shape changes. */
-const APP_VERSION='1.8.0',SCHEMA=2;
+const APP_VERSION='1.9.0',SCHEMA=2;
 const KNOWN=['schema','cfg','routines','order','deleted','checks','logs','custom','sel'];let EXTRA={},DATA_SCHEMA=SCHEMA;
 const DB={db:null,base:'',state:'local'};
 const dirtyK=new Set();let flushT=0;
@@ -592,7 +594,7 @@ function viewToday(){
  const t=dstr(),goal=Math.max(1,+S.cfg.goal||20),m=dayMin(t),pct=Math.min(100,Math.round(m/goal*100)),hit=m>=goal,r=S.routines[S.sel];
  let h=`<section class="card hero ${hit?'hit':''}"><div class="row sp"><div><div class="big mono">${m}<span> / ${goal} daq</span></div><div class="note">Bugungi mashq vaqti</div></div><div class="note mono">${dayCount(t)} ta vazifa</div></div><div class="bar" role="progressbar" aria-label="Kunlik maqsad" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
  ${hit?`<div class="goal-ok">${I('check')} Kunlik maqsad bajarildi</div>`:m?`<div class="note">Maqsadgacha ${goal-m} daqiqa qoldi</div>`:(planOf(wdi())==='rest'?`<div class="note">Bugun reja bo'yicha dam olish kuni. Xohlasangiz, baribir chalib oling.</div>`:`<div class="note">Bugun hali boshlanmadi. 5 daqiqa ham foyda beradi.</div>`)}${planStrip()}</section>`;
- h=remBanner()+h;
+ h=remBanner()+rjBanner()+h;
  if(!r)return h+`<div class="card empty"><h3>Hali mashq yo'q</h3><p>O'zingiz yarating, fayldan import qiling yoki Practise 3-5 ni qaytaring.</p><button class="btn pri" data-a="newr">${I('plus')} Yangi mashq</button><button class="btn" data-a="tab" data-t="data">${I('file')} Import qilish</button><button class="btn" data-a="restore">Standart mashqlarni qaytarish</button></div>`;
  const todo=r.items.filter(it=>!isDone(t,r.id,it.id)),done=r.items.filter(it=>isDone(t,r.id,it.id));
  h+=`<section class="card col"><div class="row sp"><button class="picker grow" data-a="pick" aria-haspopup="dialog" aria-label="Mashqni tanlash, hozir ${esc(r.title)}"><span><small>Mashq · ${S.order.length} tadan · almashtirish</small><b>${esc(r.title)}</b></span>${I('down')}</button><button class="ib" data-a="editr" data-id="${esc(r.id)}" aria-label="Mashqni tahrirlash">${I('edit')}</button></div><div class="note">${r.items.length} ta vazifa · ${rTotal(r)} daqiqa · ${done.length} ta bajarildi</div>${strip(r)}`;
@@ -818,14 +820,36 @@ function applyUpd(){persist();const w=PWA.wait||PWA.reg&&PWA.reg.waiting;if(w)w.
 async function installApp(){if(PWA.prompt){const e=PWA.prompt;PWA.prompt=null;e.prompt();try{await e.userChoice}catch(x){}render();return}
  sheet(`<h2>Ilovani o'rnatish</h2>${isIOS?`<ol class="steps"><li>Safari pastidagi <b>Ulashish</b> tugmasini bosing (kvadrat va strelka).</li><li><b>Bosh ekranga qo'shish</b> (Add to Home Screen) ni tanlang.</li><li><b>Qo'shish</b> ni bosing.</li></ol><p class="note">iPhone'da faqat Safari orqali o'rnatiladi.</p>`
  :`<ol class="steps"><li>Brauzer menyusini oching (⋮).</li><li><b>Ilovani o'rnatish</b> yoki <b>Bosh ekranga qo'shish</b> ni tanlang.</li></ol>`}<button class="btn pri" data-a="sheetx">Tushunarli</button>`)}
-function appCard(){if(!PWA.on)return `<section class="card col"><h3 class="sec">Ilova</h3><p class="note">Versiya ${APP_VERSION} · ma'lumot sxemasi v${SCHEMA}.</p></section>`;
+function appCard(){if(!PWA.on)return `<section class="card col"><h3 class="sec">Ilova</h3><p class="note">Versiya ${APP_VERSION} · ma'lumot sxemasi v${SCHEMA}.</p><button class="btn" data-a="rjcheck">Mashqlar yangilanishini tekshirish</button></section>`;
  const on=navigator.serviceWorker.controller;
  return `<section class="card col"><div class="row sp"><h3 class="sec">Ilova</h3><span class="badge ${on?'ok':''}">${on?'oflayn tayyor':'yuklanmoqda'}</span></div>
  <p class="note">Versiya ${APP_VERSION} · ma'lumot sxemasi v${SCHEMA}. ${PWA.installed?'Ilova o\'rnatilgan.':'Telefonga o\'rnatsangiz, internetsiz ham ochiladi.'} Ma'lumotlar shu qurilmada saqlanadi, zaxira uchun vaqti-vaqti bilan eksport qiling.</p>
  ${PWA.installed?'':`<button class="btn pri" data-a="install">${I('plus')} Ilovani o'rnatish</button>`}
- <button class="btn" data-a="pwacheck">Yangilanishni tekshirish</button></section>`}
+ <button class="btn" data-a="pwacheck">Ilova yangilanishini tekshirish</button>
+ <button class="btn" data-a="rjcheck">Mashqlar yangilanishini tekshirish</button></section>`}
 async function checkUpd(){if(!PWA.reg)return toast('Service worker hali tayyor emas');try{await PWA.reg.update()}catch(e){return toast('Internet yo\'q, keyinroq urinib ko\'ring')}
  setTimeout(()=>{if(PWA.reg.waiting){PWA.wait=PWA.reg.waiting;showUpd()}else if(!PWA.reg.installing)toast('Eng so\'nggi versiya: '+APP_VERSION)},800)}
+
+/* ---------- routines.json: upstream routine updates ----------
+   The repo's routines.json is the source of truth for the built-in routines. When a routine there has a higher
+   version than the one this device last saw (cfg.rjBase[id], seeds start at their SEEDS version), today's screen
+   offers it, and the usual import diff sheet shows what changes. Deleted routines are never offered again. */
+let RJ=null,rjAt=0;
+const rjBaseOf=id=>{const b=(S.cfg.rjBase||{})[id];if(b!=null)return +b;const sd=SEEDS.find(x=>x.id===id);return sd?sd.version:(S.routines[id]?+S.routines[id].version||1:0)};
+async function checkRoutines(manual){if(!manual&&Date.now()-rjAt<6*3600e3)return;rjAt=Date.now();
+ let j;try{const r=await fetch('routines.json',{cache:'no-store'});if(!r.ok)throw 0;j=await r.json()}catch(e){if(manual)toast('routines.json ni yuklab bo\'lmadi');return}
+ if(!j||j.format!=='gitara-mashq'){if(manual)toast('routines.json formati noto\'g\'ri');return}
+ const res=parseJSONImport(j),src={};(j.routines||[]).forEach(r=>{if(r&&r.id)src[slug(r.id)]=+r.version||1});
+ res.routines=res.routines.filter(r=>!S.deleted.includes(r.id)&&(src[r.id]||1)>rjBaseOf(r.id)).map(r=>({...r,version:src[r.id]||r.version}));
+ res.chords=[];res.strums=[];
+ RJ=res.routines.length?res:null;
+ if(manual&&!RJ)toast('Mashqlar eng so\'nggi holatda');
+ if(S.tab==='today'&&!SES&&!sheets.length&&!ONB)render();
+ if(manual&&RJ)openRoutineUpd()}
+function openRoutineUpd(){if(RJ)previewImport({routines:clone(RJ.routines),chords:[],strums:[]},'routines.json',true)}
+function rjBanner(){if(!RJ)return'';const nw=RJ.routines.filter(r=>!S.routines[r.id]),up=RJ.routines.filter(r=>S.routines[r.id]);
+ const txt=[up.length?up.map(r=>esc(r.title)+' v'+r.version).join(', ')+' yangilandi':'',nw.length?'yangi: '+nw.map(r=>esc(r.title)).join(', '):''].filter(Boolean).join(' · ');
+ return `<section class="rjb" role="status"><span class="ic">${I('file')}</span><div class="grow"><b>Mashqlar yangilandi</b><p class="note">${txt}</p></div><button class="btn sm pri" data-a="rjopen">Ko'rish</button><button class="ib sm" data-a="rjx" aria-label="Keyinroq">${I('x')}</button></section>`}
 
 /* ---------- data / import / export ---------- */
 const EX_TXT=`Practise 6
@@ -892,16 +916,16 @@ function diffItems(oldI,newI){const out=[],om=new Map(oldI.map(x=>[tkey(x),x])),
   const ch=[];if((+o.min||0)!==(+n.min||0))ch.push((+o.min||0)+'→'+(+n.min||0)+' daq');if((o.kind||'')!==(n.kind||''))ch.push('tur: '+(n.kind||'yo\'q'));if((o.link||'')!==(n.link||''))ch.push(n.link?'havola yangilandi':'havola olindi');
   out.push(ch.length?{t:'chg',n,ch}:{t:'same',n})}
  for(const o of oldI)if(!nk.has(tkey(o)))out.push({t:'del',n:o});return out}
-function previewImport(res,fname){
+function previewImport(res,fname,upd){
  if(!res.routines.length&&!res.chords.length&&!res.strums.length)return toast('Fayldan mashq topilmadi');
- IMP={res,mode:{}};
+ IMP={res,mode:{},upd:!!upd};
  const li=(c,mk,t,s)=>`<div class="df ${c}"><i aria-hidden="true">${mk}</i><span>${esc(t)}</span>${s?`<small>${esc(s)}</small>`:''}</div>`;
  const mins=x=>x.min?x.min+' daq':'belgi';
  const rows=res.routines.map(r=>{const ex=S.routines[r.id];
   if(!ex){IMP.mode[r.id]='new';
    return `<div class="card col"><div class="row sp"><b>${esc(r.title)}</b><span class="badge add">yangi</span></div><div class="note">${r.items.length} ta vazifa, ${sumMin(r.items)} daqiqa</div><details><summary class="note" style="cursor:pointer;min-height:36px;display:flex;align-items:center">Vazifalarni ko'rish</summary>${r.items.map(x=>li('add','+',x.title,mins(x))).join('')}</details></div>`}
   const d=diffItems(ex.items,r.items),cnt=t=>d.filter(x=>x.t===t).length,a=cnt('add'),c=cnt('chg'),dl=cnt('del'),sm=cnt('same'),rn=ex.title!==r.title,none=!a&&!c&&!dl&&!rn;
-  const def=none?'skip':(r.version>(+ex.version||1)?'replace':'copy');IMP.mode[r.id]=def;
+  const def=none?'skip':(upd||r.version>(+ex.version||1)?'replace':'copy');IMP.mode[r.id]=def;
   return `<div class="card col"><div class="row sp"><b>${esc(r.title)}</b><span class="badge">v${+ex.version||1} → v${r.version}</span></div>
   ${none?`<div class="note">O'zgarish yo'q: hamma ${sm} ta vazifa bir xil.</div>`:`<div class="imp-sum">${a?`<span class="badge add">+${a} qo'shildi</span>`:''}${c?`<span class="badge chg">~${c} o'zgardi</span>`:''}${dl?`<span class="badge del">−${dl} olib tashlandi</span>`:''}${sm?`<span class="badge">${sm} ta bir xil</span>`:''}</div>
   ${(()=>{const L=(rn?[li('chg','~','Nomi: '+ex.title+' → '+r.title,'')]:[]).concat(d.filter(x=>x.t!=='same').map(x=>x.t==='add'?li('add','+',x.n.title,mins(x.n)):x.t==='del'?li('del','−',x.n.title,mins(x.n)):li('chg','~',x.n.title,x.ch.join(', '))));
@@ -909,9 +933,10 @@ function previewImport(res,fname){
   ${dl?`<div class="note">Olib tashlangan vazifalarning eski belgilari statistikada qoladi.</div>`:''}`}
   <label class="lbl" for="im-${esc(r.id)}">Nima qilinsin?</label><select id="im-${esc(r.id)}" data-a="impmode" data-id="${esc(r.id)}"><option value="replace" ${def==='replace'?'selected':''}>Yangilash (tarix saqlanadi)</option><option value="copy" ${def==='copy'?'selected':''}>Nusxa sifatida qo'shish</option><option value="skip" ${def==='skip'?'selected':''}>O'tkazib yuborish</option></select>
   ${!none&&def==='copy'?`<div class="note">Fayldagi versiya sizdagidan yangi emas, shuning uchun sizning mashqingiz ustidan yozilmaydi. Kerak bo'lsa "Yangilash" ni tanlang.</div>`:''}</div>`}).join('');
- sheet(`<h2>Import: ${esc(fname||'matn')}</h2>${rows}${res.chords.length?`<div class="note">${res.chords.length} ta yangi akkord</div>`:''}${res.strums.length?`<div class="note">${res.strums.length} ta yangi ritm</div>`:''}<div class="row"><button class="btn grow" data-a="sheetx">Bekor qilish</button><button class="btn pri grow" data-a="impok">Qo'shish</button></div>`)}
+ sheet(`<h2>${upd?'Mashqlar yangilanishi':'Import: '+esc(fname||'matn')}</h2>${upd?`<p class="note">Yangilash bajarilgan belgilaringiz va statistikani o'zgartirmaydi. Mos vazifalar o'z tarixini saqlaydi.</p>`:''}${rows}${res.chords.length?`<div class="note">${res.chords.length} ta yangi akkord</div>`:''}${res.strums.length?`<div class="note">${res.strums.length} ta yangi ritm</div>`:''}<div class="row"><button class="btn grow" data-a="sheetx">Bekor qilish</button><button class="btn pri grow" data-a="impok">${upd?'Yangilash':'Qo\'shish'}</button></div>`)}
 function applyImport(){
  if(!IMP)return;const {res,mode}=IMP;let n=0;
+ if(IMP.upd){S.cfg.rjBase={...(S.cfg.rjBase||{})};for(const r of res.routines)S.cfg.rjBase[r.id]=r.version;RJ=null}
  for(const r of res.routines){const m=mode[r.id];if(m==='skip')continue;const ex=S.routines[r.id];let id=r.id;
   if(ex&&m==='replace'){const old=ex.items;const items=r.items.map(x=>{const o=old.find(q=>tkey(q)===tkey(x));return {...x,id:o?o.id:'i'+uid()}});S.routines[id]={...ex,title:r.title,version:Math.max(r.version,(+ex.version||1)+1),items}}
   else{if(ex){id=slug(r.id+'-'+(S.order.length+1))}S.routines[id]={id,title:ex?r.title+' (nusxa)':r.title,version:r.version,area:'guitar',items:r.items.map((x,i)=>({...x,id:'i'+uid()+i}))};if(!S.order.includes(id))S.order.push(id)}
@@ -1131,6 +1156,9 @@ document.addEventListener('click',e=>{if(swallow){swallow=false;e.preventDefault
  case'pwacheck':checkUpd();break;
  case'pwaupd':applyUpd();break;
  case'pwaupdx':{const u=$('.upd');if(u)u.remove();break}
+ case'rjopen':openRoutineUpd();break;
+ case'rjx':RJ=null;render();toast('Keyingi safar ochganingizda yana eslataman');break;
+ case'rjcheck':checkRoutines(true);break;
  case'wd':S.cfg.wdays=Math.max(1,Math.min(7,(+S.cfg.wdays||5)+(+d.d)));dirty('cfg');render();{const f=document.querySelector(`[data-a=wd][data-d="${d.d}"]`);if(f)f.focus()}break;
  case'look':S.cfg[d.k]=d.v;dirty('cfg');applyLook();render();{const f=document.querySelector(`[data-a=look][data-k="${d.k}"][data-v="${d.v}"]`);if(f)f.focus()}break;
  case'themecyc':{const i=THEMES.findIndex(x=>x[0]===S.cfg.theme),t=THEMES[(i+1)%3];S.cfg.theme=t[0];dirty('cfg');applyLook();render();toast('Mavzu: '+t[1]+(t[0]==='auto'?' (tizimga ergashadi)':''));const f=$('[data-a=themecyc]');if(f)f.focus();break}
@@ -1176,7 +1204,7 @@ document.addEventListener('visibilitychange',()=>{syncWake();if(!document.hidden
 
 loadLocal();ensureSeeds();applyLook();applyPlan();lastDue=remDue();if(lastDue)S.remFired=dstr();Met.bpm=+S.cfg.bpm||80;render();
 if(!S.cfg.onb&&!Object.keys(S.checks).length)showOnb();
-initDB();pwaInit();
+initDB();pwaInit();setTimeout(()=>checkRoutines(false),1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRoutines(false)});
 })();
 </script>
 </body>

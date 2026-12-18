@@ -11,6 +11,7 @@ Kurs materiallaridan faqat dars sarlavhalari va havolalar ishlatiladi, matn, tab
 index.html             ilova (HTML + CSS + JS)
 sw.js                  service worker: oflayn kesh, yangilanish
 manifest.webmanifest   PWA manifest
+routines.json          o'rnatilgan mashqlar (yangilanish manbai)
 icons/                 ikonkalar (192, 512, maskable, apple-touch, svg)
 CHANGELOG.md           versiyalar tarixi
 .github/workflows/     GitHub Pages deploy
@@ -42,6 +43,17 @@ Manzil: `https://<user>.github.io/<repo>/`. Barcha yo'llar nisbiy, shuning uchun
 4. Commit, tag (`git tag v1.8.0`), push.
 
 Foydalanuvchilarda "Yangi versiya tayyor" xabari chiqadi. Yangilanish ular "Yangilash" ni bosganda qo'llanadi.
+
+## Mashqlarni yangilash (`routines.json`)
+
+O'rnatilgan mashqlar `routines.json` da turadi. Foydalanuvchilarga yangilanish yuborish uchun:
+
+1. Mashqni o'zgartiring (vazifa qo'shing, daqiqani o'zgartiring va h.k.).
+2. Shu mashqning `version` raqamini 1 ga oshiring. Yangi mashq qo'shsangiz, unga yangi `id` va `version: 1` bering.
+3. Push qiling. Ilova ochilganda (6 soatda bir marta yoki Fayllar → "Mashqlar yangilanishini tekshirish") banner chiqadi.
+
+Foydalanuvchi farqlarni ko'rib, "Yangilash", "Nusxa" yoki "O'tkazib yuborish" ni tanlaydi. Bajarilgan belgilar o'zgarmaydi: vazifalar nomi va turi bo'yicha moslanadi.
+Bu fayl uchun ilova versiyasini oshirish shart emas.
 
 ## Ma'lumotlar
 

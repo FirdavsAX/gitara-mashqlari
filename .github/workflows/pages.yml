@@ -31,11 +31,24 @@ jobs:
           test -n "$APP" && test "$APP" = "$SW"
           grep -q "## \[$APP\]" CHANGELOG.md || { echo "CHANGELOG.md has no entry for $APP"; exit 1; }
           python3 -m json.tool manifest.webmanifest > /dev/null
+          python3 - <<'PY'
+          import json
+          j = json.load(open('routines.json', encoding='utf-8'))
+          assert j.get('format') == 'gitara-mashq', 'routines.json: format must be gitara-mashq'
+          ids = [r['id'] for r in j['routines']]
+          assert len(ids) == len(set(ids)), 'routines.json: duplicate routine id'
+          for r in j['routines']:
+              assert isinstance(r.get('version'), int) and r['version'] >= 1, r['id'] + ': version must be an integer >= 1'
+              assert r.get('items'), r['id'] + ': no items'
+              for x in r['items']:
+                  assert x.get('title') and isinstance(x.get('min'), (int, float)), r['id'] + ': item needs title and min'
+          print('routines.json ok:', ', '.join(f"{r['id']} v{r['version']}" for r in j['routines']))
+          PY
 
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html sw.js manifest.webmanifest icons _site/
+          cp -r index.html sw.js manifest.webmanifest routines.json icons _site/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v6

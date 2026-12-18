@@ -3,6 +3,17 @@
 Format: [Keep a Changelog](https://keepachangelog.com/), versiyalar: [SemVer](https://semver.org/).
 Ma'lumot sxemasi (`schema`) alohida raqamlanadi va faqat saqlanadigan ma'lumot shakli o'zgarganda oshadi.
 
+## [1.9.0] - 2026-12-18
+### Qo'shildi
+- `routines.json`: o'rnatilgan mashqlar (Practise 3-5) ro'yxati repo'da. Mashqning `version` raqami oshirilsa, ilova "Mashqlar yangilandi" bannerini ko'rsatadi va import farqlari oynasida nima o'zgarishini ko'rsatadi.
+- Yangi mashq `routines.json` ga qo'shilsa, u ham taklif qilinadi. O'chirilgan mashqlar qayta taklif qilinmaydi.
+- Fayllar → Ilova: "Mashqlar yangilanishini tekshirish" tugmasi.
+- Service worker `routines.json` ni avval tarmoqdan oladi (ilovani yangilamasdan mashqlar yangilanadi), oflayn bo'lsa keshdan.
+- CI `routines.json` ni tekshiradi: format, takrorlanmagan id, version, vazifa maydonlari.
+
+### O'zgarmadi
+- Ma'lumot sxemasi v2. `cfg` ga `rjBase` (har mashqning oxirgi ko'rilgan versiyasi) qo'shildi.
+
 ## [1.8.0] - 2026-12-17
 ### Qo'shildi
 - PWA: `manifest.webmanifest`, ikonkalar, `sw.js` service worker. Ilova telefonga o'rnatiladi va internetsiz ochiladi.
